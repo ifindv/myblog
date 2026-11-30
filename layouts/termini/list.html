@@ -8,7 +8,6 @@
   {{ $icon := resources.Get "img/termini/icon.png" }}
   {{ $mainLight := resources.Get "img/termini/main-light.png" }}
   {{ $mainDark := resources.Get "img/termini/main-dark.png" }}
-  {{ $groups := resources.Get "img/termini/groups.png" }}
   {{ $multiTab := resources.Get "img/termini/multi-tab.png" }}
   {{ $sftp := resources.Get "img/termini/sftp.png" }}
   {{ $connTypes := resources.Get "img/termini/connection-types-detail.png" }}
@@ -22,17 +21,17 @@
   <!-- ================= 导航 ================= -->
   <nav class="tm-nav" id="tm-nav">
     <div class="tm-wrap tm-nav-inner">
-      <a class="tm-brand" href="#top">
-        <img src="{{ $icon.RelPermalink }}" alt="Termini" width="28" height="28">
-        <span>Termini</span>
+      <a class="tm-brand" href="#top" aria-label="Termini home">
+        <span class="tm-brand-mark"><img src="{{ $icon.RelPermalink }}" alt="" width="28" height="28"></span>
+        <span class="tm-brand-text">Termini<small>/ workstation</small></span>
       </a>
 
       <div class="tm-nav-links">
-        <a href="#features">{{ partial "termini/t.html" (dict "zh" "功能" "en" "Features") }}</a>
-        <a href="#themes">{{ partial "termini/t.html" (dict "zh" "主题" "en" "Themes") }}</a>
-        <a href="#pricing">{{ partial "termini/t.html" (dict "zh" "定价" "en" "Pricing") }}</a>
-        <a href="#download">{{ partial "termini/t.html" (dict "zh" "下载" "en" "Download") }}</a>
-        <a href="#privacy">{{ partial "termini/t.html" (dict "zh" "隐私" "en" "Privacy") }}</a>
+        <a href="#features"><span>01</span>{{ partial "termini/t.html" (dict "zh" "功能" "en" "Features") }}</a>
+        <a href="#themes"><span>02</span>{{ partial "termini/t.html" (dict "zh" "主题" "en" "Themes") }}</a>
+        <a href="#pricing"><span>03</span>{{ partial "termini/t.html" (dict "zh" "定价" "en" "Pricing") }}</a>
+        <a href="#download"><span>04</span>{{ partial "termini/t.html" (dict "zh" "下载" "en" "Download") }}</a>
+        <a href="#privacy"><span>05</span>{{ partial "termini/t.html" (dict "zh" "隐私" "en" "Privacy") }}</a>
       </div>
 
       <div class="tm-nav-tools">
@@ -50,186 +49,235 @@
   </nav>
 
   <!-- ================= Hero ================= -->
-  <header class="tm-wrap tm-hero" id="top">
-    <div class="tm-eyebrow reveal">
-      <span class="tm-dot"></span>
-      <b>{{ partial "termini/t.html" (dict "zh" "Windows / macOS / Linux" "en" "Windows / macOS / Linux") }}</b>
-      <span>·</span>
-      <span>{{ partial "termini/t.html" (dict "zh" "Windows 版已在微软商店上架" "en" "The Windows build is live on the Microsoft Store") }}</span>
+  <header class="tm-hero" id="top">
+    <div class="tm-wrap tm-hero-grid">
+      <div class="tm-hero-copy">
+        <div class="tm-eyebrow reveal">
+          <span class="tm-led" aria-hidden="true"></span>
+          <span class="tm-tag">v{{ $ver }}</span>
+          <span>{{ partial "termini/t.html" (dict "zh" "Windows / macOS / Linux" "en" "Windows / macOS / Linux") }}</span>
+        </div>
+
+        <h1 class="reveal" style="--d: 60ms">
+          {{ partial "termini/t.html" (dict "zh" "把每一个连接，" "en" "Every connection,") }}<em>{{ partial "termini/t.html" (dict "zh" "收进同一个终端。" "en" "in one terminal.") }}</em>
+        </h1>
+
+        <p class="tm-hero-lead reveal" style="--d: 120ms">
+          {{ partial "termini/t.html" (dict
+            "zh" "SSH、串口、本地 shell、SFTP 与端口转发都活在同一窗口的标签页里。不用在几个工具之间来回切换，也不用把数据交给云端。"
+            "en" "SSH, serial ports, local shells, SFTP and tunnels all live in tabs of one window — no tool-hopping, no cloud in the middle.") }}
+        </p>
+
+        <div class="tm-hero-actions reveal" style="--d: 180ms">
+          <a class="tm-btn tm-btn-primary" href="{{ $store }}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            {{ partial "termini/t.html" (dict "zh" "从 Microsoft Store 获取" "en" "Get it on Microsoft Store") }}
+          </a>
+          <a class="tm-btn tm-btn-ghost" href="#features">
+            {{ partial "termini/t.html" (dict "zh" "看看功能" "en" "Explore features") }}
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <div class="tm-hero-meta reveal" style="--d: 240ms">
+          <span><i>[+]</i>{{ partial "termini/t.html" (dict "zh" "无遥测，无云端账号" "en" "No telemetry, no cloud account") }}</span>
+          <span><i>[=]</i>{{ partial "termini/t.html" (dict "zh" "数据只存在本机" "en" "Data stays on your machine") }}</span>
+          <span><i>[$]</i>{{ partial "termini/t.html" (dict "zh" "基础功能永久免费" "en" "Core features free forever") }}</span>
+        </div>
+      </div>
+
+      <div class="tm-hero-visual reveal" style="--d: 300ms">
+        <div class="tm-hero-screen">
+          {{ partial "termini/window.html" (dict "img" ($multiTab.Resize "1120x") "alt" "Termini multi-tab sessions" "title" "termini — hd900" "loading" "eager" "w" 1120) }}
+        </div>
+        <div class="tm-float-note" aria-hidden="true">
+          <b>LOCAL FIRST</b>
+          <span>{{ partial "termini/t.html" (dict "zh" "本机 SQLite · 系统密钥库" "en" "Local SQLite · OS keystore") }}</span>
+        </div>
+        <div class="tm-hero-stats" aria-hidden="true">
+          <div><b>04</b><span>{{ partial "termini/t.html" (dict "zh" "连接类型" "en" "Connection types") }}</span></div>
+          <div><b>∞</b><span>{{ partial "termini/t.html" (dict "zh" "本地会话" "en" "Local sessions") }}</span></div>
+          <div><b>00</b><span>{{ partial "termini/t.html" (dict "zh" "遥测事件" "en" "Telemetry events") }}</span></div>
+        </div>
+      </div>
     </div>
-
-    <h1 class="reveal" style="--d: 60ms">
-      {{ partial "termini/t.html" (dict "zh" "面向 SSH 与本地终端的桌面客户端" "en" "A desktop client for SSH and local shells") }}
-    </h1>
-
-    <p class="reveal" style="--d: 120ms">
-      {{ partial "termini/t.html" (dict
-        "zh" "所有会话都活在同一个窗口的标签页里——连接、传输、转发，都不离开这一块屏幕。"
-        "en" "Every session you open lives in a tab of one window — connections, transfers and tunnels without leaving the screen.") }}
-    </p>
-
-    <div class="tm-hero-cta reveal" style="--d: 180ms">
-      <a class="tm-btn tm-btn-primary" href="{{ $store }}" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-        {{ partial "termini/t.html" (dict "zh" "从 Microsoft Store 获取" "en" "Get it on Microsoft Store") }}
-      </a>
+    <div class="tm-wrap">
+      <p class="tm-shot-cap reveal" style="--d: 360ms">
+        {{ partial "termini/t.html" (dict
+          "zh" "主界面：SSH、串口与本地 shell 并排为标签，底部常驻日志与文件入口。"
+          "en" "The main window: SSH, serial and local shells as tabs, with log and files always one click away.") }}
+      </p>
     </div>
-
-    <div class="tm-hero-meta reveal" style="--d: 240ms">
-      <span>🔒 {{ partial "termini/t.html" (dict "zh" "无遥测，无云端账号" "en" "No telemetry, no cloud account") }}</span>
-      <span>💾 {{ partial "termini/t.html" (dict "zh" "数据只存在本机" "en" "Data stays on your machine") }}</span>
-      <span>🌐 {{ partial "termini/t.html" (dict "zh" "中英双语界面" "en" "English and Chinese UI") }}</span>
-    </div>
-
-    <div class="reveal" style="--d: 300ms">
-      {{ partial "termini/window.html" (dict "img" ($groups.Resize "1120x") "alt" "Termini" "loading" "eager" "w" 1120) }}
-    </div>
-    <p class="tm-shot-cap reveal" style="--d: 340ms">
-      {{ partial "termini/t.html" (dict
-        "zh" "主界面：左侧是分组与卡片式连接列表，右侧是当前会话。"
-        "en" "The main window: grouped, card-style connections on the left, the current session on the right.") }}
-    </p>
   </header>
 
-  <!-- ================= 事实条 ================= -->
+  <!-- ================= 概览条 ================= -->
   <section class="tm-wrap">
-    <div class="tm-facts reveal">
-      <div class="tm-fact">
-        <b>{{ partial "termini/t.html" (dict "zh" "凭据系统级加密" "en" "System-level encryption") }}</b>
-        <span>{{ partial "termini/t.html" (dict "zh" "密码、私钥与口令走操作系统密钥库" "en" "Passwords, keys and passphrases in the OS keystore") }}</span>
-      </div>
-      <div class="tm-fact">
-        <b>{{ partial "termini/t.html" (dict "zh" "本地 SQLite 存储" "en" "Local SQLite storage") }}</b>
-        <span>{{ partial "termini/t.html" (dict "zh" "连接、分组、片段、转发规则都在本机" "en" "Connections, groups, snippets and tunnels on disk") }}</span>
-      </div>
-      <div class="tm-fact">
-        <b>{{ partial "termini/t.html" (dict "zh" "一键导出 / 导入" "en" "One-click export") }}</b>
-        <span>{{ partial "termini/t.html" (dict "zh" "整个连接库备份成 JSON" "en" "Back up the whole library as JSON") }}</span>
-      </div>
-      <div class="tm-fact">
-        <b>{{ partial "termini/t.html" (dict "zh" "基础功能永久免费" "en" "Free core, forever") }}</b>
-        <span>{{ partial "termini/t.html" (dict "zh" "Pro 只是可选订阅，随时可取消" "en" "Pro is an optional subscription you can cancel") }}</span>
-      </div>
+    <div class="tm-strip reveal">
+      <div><span>STORAGE</span><b>{{ partial "termini/t.html" (dict "zh" "本机 SQLite" "en" "Local SQLite") }}</b></div>
+      <div><span>SECRETS</span><b>{{ partial "termini/t.html" (dict "zh" "系统密钥库" "en" "OS keystore") }}</b></div>
+      <div><span>SYNC</span><b>{{ partial "termini/t.html" (dict "zh" "不经过云端" "en" "No cloud hop") }}</b></div>
+      <div><span>LICENSE</span><b>{{ partial "termini/t.html" (dict "zh" "核心永久免费" "en" "Core free forever") }}</b></div>
     </div>
   </section>
 
   <!-- ================= 功能 ================= -->
   <section class="tm-wrap tm-section" id="features">
     <div class="tm-section-head reveal">
-      <span class="tm-kicker">{{ partial "termini/t.html" (dict "zh" "功能" "en" "Features") }}</span>
-      <h2>{{ partial "termini/t.html" (dict "zh" "一个窗口，装下你打开的所有东西" "en" "One window for everything you open") }}</h2>
+      <span class="tm-kicker">01 / {{ partial "termini/t.html" (dict "zh" "功能" "en" "Features") }}</span>
+      <h2>{{ partial "termini/t.html" (dict "zh" "工作台式终端，而不是一堆窗口" "en" "A workbench, not a pile of windows") }}</h2>
       <p>{{ partial "termini/t.html" (dict
-        "zh" "连接、终端、文件传输和端口转发并排放在同一个界面里，而不是散落在好几个工具中。"
-        "en" "Connections, terminals, file transfer and port forwarding sit next to each other instead of in separate tools.") }}
-      </p>
+        "zh" "连接、传输、转发与日志并排放在同一个界面里。下面四个面板，点一下切换。"
+        "en" "Connections, transfers, tunnels and logs sit side by side. Click through the four panels below.") }}</p>
     </div>
 
-    <div class="tm-showcase reveal">
-      <div class="tm-showcase-copy">
-        <span class="tm-showcase-index">01</span>
-        <h3>{{ partial "termini/t.html" (dict "zh" "多会话标签，一屏之内" "en" "Multi-tab sessions, one screen") }}</h3>
-        <p>{{ partial "termini/t.html" (dict
-          "zh" "每个连接、串口与本地 shell 都是一个标签页。标签放不下时自动出现滚动指示，悬停即可展开当前标签。"
-          "en" "Every connection, serial port and local shell gets its own tab, with scroll indicators and hover-to-expand.") }}</p>
-        <ul class="tm-points">
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "xterm.js 5 + WebGL 加速渲染" "en" "xterm.js 5 with WebGL-accelerated rendering") }}</span></li>
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "终端内搜索：区分大小写、全词匹配、方向可选" "en" "In-terminal search: case-sensitive, whole-word, either direction") }}</span></li>
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "会话日志：滚动缓冲写入文件" "en" "Session logging: rolling buffer written to a file") }}</span></li>
-        </ul>
-      </div>
-      <div class="tm-showcase-media">
-        {{ partial "termini/window.html" (dict "img" ($multiTab.Resize "760x") "alt" "Multi-tab sessions" "w" 760) }}
-      </div>
-    </div>
+    <div class="tm-console reveal">
+      <input class="tm-radio" type="radio" name="tm-feature" id="tm-f1" checked>
+      <input class="tm-radio" type="radio" name="tm-feature" id="tm-f2">
+      <input class="tm-radio" type="radio" name="tm-feature" id="tm-f3">
+      <input class="tm-radio" type="radio" name="tm-feature" id="tm-f4">
 
-    <div class="tm-showcase reveal">
-      <div class="tm-showcase-copy">
-        <span class="tm-showcase-index">02</span>
-        <h3>{{ partial "termini/t.html" (dict "zh" "SFTP 就在手边" "en" "SFTP within reach") }}</h3>
-        <p>{{ partial "termini/t.html" (dict
-          "zh" "不用另开工具。抽屉式面板带面包屑路径，列出、上传、下载、重命名、新建目录与删除都在同一块地方完成。"
-          "en" "No second tool needed. The drawer lists, uploads, downloads, renames, creates and deletes — all from the same panel.") }}</p>
-        <ul class="tm-points">
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "复用已有的 SSH 连接，无需二次认证" "en" "Reuses the SSH connection you already have — no second sign-in") }}</span></li>
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "多文件上传 / 下载，支持从桌面直接拖入" "en" "Multi-file upload and download, plus drag-and-drop from the desktop") }}</span></li>
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "路径面包屑随时回退到上层目录" "en" "Breadcrumbs take you back up the tree at any time") }}</span></li>
-        </ul>
+      <div class="tm-console-tabs" aria-label="Features">
+        <label class="tm-tab" for="tm-f1"><span>01</span><b>{{ partial "termini/t.html" (dict "zh" "多会话标签" "en" "Tabs") }}</b><small>SESSIONS</small></label>
+        <label class="tm-tab" for="tm-f2"><span>02</span><b>{{ partial "termini/t.html" (dict "zh" "文件传输" "en" "SFTP") }}</b><small>FILES</small></label>
+        <label class="tm-tab" for="tm-f3"><span>03</span><b>{{ partial "termini/t.html" (dict "zh" "串口与日志" "en" "Serial") }}</b><small>DEVICE</small></label>
+        <label class="tm-tab" for="tm-f4"><span>04</span><b>{{ partial "termini/t.html" (dict "zh" "统一入口" "en" "Launcher") }}</b><small>MENU</small></label>
       </div>
-      <div class="tm-showcase-media">
-        {{ partial "termini/window.html" (dict "img" ($sftp.Resize "760x") "alt" "SFTP drawer" "w" 760) }}
-      </div>
-    </div>
 
-    <div class="tm-showcase reveal">
-      <div class="tm-showcase-copy">
-        <span class="tm-showcase-index">03</span>
-        <h3>{{ partial "termini/t.html" (dict "zh" "串口连接与日志跟踪" "en" "Serial ports and log tracking") }}</h3>
-        <p>{{ partial "termini/t.html" (dict
-          "zh" "波特率、数据位、校验位与流控可配置，ZMODEM 传输直接跑在串口链路上，串口日志同步落盘。"
-          "en" "Baud rate, data bits, parity and flow control are configurable, ZMODEM runs over the serial link, and the session log is written to disk.") }}</p>
-        <ul class="tm-points">
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "自动识别串口设备与常用波特率" "en" "Serial devices and common baud rates detected automatically") }}</span></li>
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "ZMODEM 上传下载，无需额外工具" "en" "ZMODEM upload and download without another tool") }}</span></li>
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "日志实时写入文件，便于事后排查" "en" "Logs stream to a file for later inspection") }}</span></li>
-        </ul>
-      </div>
-      <div class="tm-showcase-media">
-        {{ partial "termini/window.html" (dict "img" ($serial.Resize "760x") "alt" "Serial connection and log tracking" "w" 760) }}
-      </div>
-    </div>
+      <div class="tm-console-body">
+        <div class="tm-panel tm-p1">
+          <div class="tm-panel-copy">
+            <span class="tm-panel-index">01 / SESSIONS</span>
+            <h3>{{ partial "termini/t.html" (dict "zh" "多会话标签，一屏之内" "en" "Multi-tab sessions, one screen") }}</h3>
+            <p>{{ partial "termini/t.html" (dict
+              "zh" "每个连接、串口与本地 shell 都是一个标签页。标签放不下时自动出现滚动指示，悬停即可展开当前标签。"
+              "en" "Every connection, serial port and local shell gets its own tab, with scroll indicators and hover-to-expand.") }}</p>
+            <ul class="tm-points">
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "xterm.js 5 + WebGL 加速渲染" "en" "xterm.js 5 with WebGL-accelerated rendering") }}</span></li>
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "终端内搜索：区分大小写、全词匹配、方向可选" "en" "In-terminal search: case-sensitive, whole-word, either direction") }}</span></li>
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "会话日志：滚动缓冲写入文件" "en" "Session logging: rolling buffer written to a file") }}</span></li>
+            </ul>
+          </div>
+          <div class="tm-panel-media">
+            {{ partial "termini/window.html" (dict "img" ($multiTab.Resize "760x") "alt" "Multi-tab sessions" "title" "termini — 3 tabs" "w" 760) }}
+          </div>
+        </div>
 
-    <div class="tm-grid">
-      <div class="tm-card reveal">
-        {{ partial "termini/window.html" (dict "img" ($connTypes.Resize "560x") "alt" "Supported connection types" "w" 560) }}
-        <div class="tm-card-body">
-          <h3>{{ partial "termini/t.html" (dict "zh" "一个入口，四种连接" "en" "One menu, four kinds of connection") }}</h3>
-          <p>{{ partial "termini/t.html" (dict
-            "zh" "SSH、串口、本地终端、端口转发与命令片段，都从右上角的同一个入口新建。"
-            "en" "SSH, serial ports, local shells, port forwards and command snippets — all created from the same menu.") }}</p>
+        <div class="tm-panel tm-p2">
+          <div class="tm-panel-copy">
+            <span class="tm-panel-index">02 / FILES</span>
+            <h3>{{ partial "termini/t.html" (dict "zh" "SFTP 就在手边" "en" "SFTP within reach") }}</h3>
+            <p>{{ partial "termini/t.html" (dict
+              "zh" "不用另开工具。抽屉式面板带面包屑路径，列出、上传、下载、重命名、新建目录与删除都在同一块地方完成。"
+              "en" "No second tool needed. The drawer lists, uploads, downloads, renames, creates and deletes — all from the same panel.") }}</p>
+            <ul class="tm-points">
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "复用已有的 SSH 连接，无需二次认证" "en" "Reuses the SSH connection you already have — no second sign-in") }}</span></li>
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "多文件上传 / 下载，支持从桌面直接拖入" "en" "Multi-file upload and download, plus drag-and-drop from the desktop") }}</span></li>
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "路径面包屑随时回退到上层目录" "en" "Breadcrumbs take you back up the tree at any time") }}</span></li>
+            </ul>
+          </div>
+          <div class="tm-panel-media">
+            {{ partial "termini/window.html" (dict "img" ($sftp.Resize "760x") "alt" "SFTP drawer" "title" "termini — sftp drawer" "w" 760) }}
+          </div>
+        </div>
+
+        <div class="tm-panel tm-p3">
+          <div class="tm-panel-copy">
+            <span class="tm-panel-index">03 / DEVICE</span>
+            <h3>{{ partial "termini/t.html" (dict "zh" "串口连接与日志跟踪" "en" "Serial ports and log tracking") }}</h3>
+            <p>{{ partial "termini/t.html" (dict
+              "zh" "波特率、数据位、校验位与流控可配置，ZMODEM 传输直接跑在串口链路上，串口日志同步落盘。"
+              "en" "Baud rate, data bits, parity and flow control are configurable, ZMODEM runs over the serial link, and the session log is written to disk.") }}</p>
+            <ul class="tm-points">
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "自动识别串口设备与常用波特率" "en" "Serial devices and common baud rates detected automatically") }}</span></li>
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "ZMODEM 上传下载，无需额外工具" "en" "ZMODEM upload and download without another tool") }}</span></li>
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "日志实时写入文件，便于事后排查" "en" "Logs stream to a file for later inspection") }}</span></li>
+            </ul>
+          </div>
+          <div class="tm-panel-media">
+            {{ partial "termini/window.html" (dict "img" ($serial.Resize "760x") "alt" "Serial connection and log tracking" "title" "termini — com5" "w" 760) }}
+          </div>
+        </div>
+
+        <div class="tm-panel tm-p4">
+          <div class="tm-panel-copy">
+            <span class="tm-panel-index">04 / LAUNCHER</span>
+            <h3>{{ partial "termini/t.html" (dict "zh" "一个入口，四种连接" "en" "One menu, four kinds of connection") }}</h3>
+            <p>{{ partial "termini/t.html" (dict
+              "zh" "SSH、串口、本地终端、端口转发与命令片段，都从右上角的同一个入口新建，不用钻进设置页。"
+              "en" "SSH, serial ports, local shells, port forwards and command snippets all start from the same menu — no trip through settings.") }}</p>
+            <ul class="tm-points">
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "新建终端、连接、串口与 Snippet 并列" "en" "New terminal, connection, serial and snippet side by side") }}</span></li>
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "命令片段保存后可一键发送" "en" "Saved command snippets run in one click") }}</span></li>
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "端口转发与动态 SOCKS5 同样从这里创建" "en" "Port forwards and dynamic SOCKS5 start here too") }}</span></li>
+            </ul>
+          </div>
+          <div class="tm-panel-media">
+            {{ partial "termini/window.html" (dict "img" ($connTypes.Resize "760x") "alt" "Supported connection types" "title" "termini — new connection" "w" 760) }}
+          </div>
         </div>
       </div>
+    </div>
 
-      <div class="tm-card reveal" style="--d: 80ms">
-        {{ partial "termini/window.html" (dict "img" ($paletteDetail.Resize "560x") "alt" "Fuzzy search" "w" 560) }}
+    <div class="tm-grid tm-mini-grid">
+      <article class="tm-card reveal">
+        {{ partial "termini/window.html" (dict "img" ($paletteDetail.Resize "560x") "alt" "Fuzzy search" "title" "termini — palette" "bar" false "w" 560) }}
         <div class="tm-card-body">
+          <span class="tm-card-index">QUERY</span>
           <h3>{{ partial "termini/t.html" (dict "zh" "模糊检索，一键直达" "en" "Fuzzy search, one keystroke away") }}</h3>
           <p>{{ partial "termini/t.html" (dict
             "zh" "一个搜索框同时找连接、串口、片段与转发规则，输入几个字母就能跳过去。"
             "en" "One palette searches connections, serial ports, snippets and tunnels — a few letters is all it takes.") }}</p>
         </div>
-      </div>
+      </article>
 
-      <div class="tm-card reveal" style="--d: 160ms">
-        {{ partial "termini/window.html" (dict "img" ($settingsDetail.Resize "560x") "alt" "Settings" "w" 560) }}
+      <article class="tm-card reveal" style="--d: 80ms">
+        {{ partial "termini/window.html" (dict "img" ($settingsDetail.Resize "560x") "alt" "Settings" "title" "termini — preferences" "bar" false "w" 560) }}
         <div class="tm-card-body">
+          <span class="tm-card-index">CONFIG</span>
           <h3>{{ partial "termini/t.html" (dict "zh" "配置丰富，中英文支持" "en" "Rich settings, Chinese and English") }}</h3>
           <p>{{ partial "termini/t.html" (dict
             "zh" "主题、字体、字号、光标、滚动缓冲与窗口透明度都能调，界面语言随时切换。"
             "en" "Theme, font, size, cursor, scrollback and window opacity — with the interface language switchable at any time.") }}</p>
         </div>
-      </div>
+      </article>
+
+      <article class="tm-card reveal" style="--d: 160ms">
+        {{ partial "termini/window.html" (dict "img" ($mainLight.Resize "560x") "alt" "Light theme" "title" "termini — light" "bar" false "w" 560) }}
+        <div class="tm-card-body">
+          <span class="tm-card-index">APPEARANCE</span>
+          <h3>{{ partial "termini/t.html" (dict "zh" "终端配色跟着界面走" "en" "Terminal palette follows the UI") }}</h3>
+          <p>{{ partial "termini/t.html" (dict
+            "zh" "切换主题时，终端配色、背景色与界面一起变；字体、字号与光标样式也能单独指定。"
+            "en" "Switch themes and the terminal palette changes with the interface; font, size and cursor stay independently configurable.") }}</p>
+        </div>
+      </article>
     </div>
   </section>
 
   <!-- ================= 主题 ================= -->
   <section class="tm-wrap tm-section" id="themes">
     <div class="tm-section-head center reveal">
-      <span class="tm-kicker">{{ partial "termini/t.html" (dict "zh" "主题" "en" "Themes") }}</span>
+      <span class="tm-kicker">02 / {{ partial "termini/t.html" (dict "zh" "主题" "en" "Themes") }}</span>
       <h2>{{ partial "termini/t.html" (dict "zh" "浅色之外，还有深色" "en" "Light, dark, and dark-plus") }}</h2>
       <p>{{ partial "termini/t.html" (dict
-        "zh" "三套主题随你切换，切换即时生效，不需要重启。终端配色、背景色与界面一起变，字体、字号与光标样式也能单独指定。"
-        "en" "Three themes, switched instantly without a restart — the terminal palette and the whole interface follow along, and font, size and cursor style are yours to pick.") }}
-      </p>
+        "zh" "三套主题随你切换，切换即时生效，不需要重启。"
+        "en" "Three themes, switched instantly without a restart.") }}</p>
     </div>
 
-    <div class="tm-themes reveal">
+    <div class="tm-swatches reveal" aria-hidden="true">
+      <span><i class="tm-sw tm-sw-light"></i>LIGHT</span>
+      <span><i class="tm-sw tm-sw-dark"></i>DARK</span>
+      <span><i class="tm-sw tm-sw-plus"></i>DARK+</span>
+    </div>
+
+    <div class="tm-theme-deck reveal">
       <figure class="tm-theme-cell">
-        {{ partial "termini/window.html" (dict "img" ($mainLight.Resize "680x") "alt" "Light theme" "w" 680) }}
-        <figcaption>{{ partial "termini/t.html" (dict "zh" "浅色主题" "en" "The light theme") }}</figcaption>
+        {{ partial "termini/window.html" (dict "img" ($mainLight.Resize "680x") "alt" "Light theme" "title" "termini — light" "w" 680) }}
+        <figcaption><b>{{ partial "termini/t.html" (dict "zh" "浅色主题" "en" "The light theme") }}</b><span>LIGHT</span></figcaption>
       </figure>
       <figure class="tm-theme-cell">
-        {{ partial "termini/window.html" (dict "img" ($mainDark.Resize "680x") "alt" "Dark theme" "w" 680) }}
-        <figcaption>{{ partial "termini/t.html" (dict "zh" "深色主题" "en" "The dark theme") }}</figcaption>
+        {{ partial "termini/window.html" (dict "img" ($mainDark.Resize "680x") "alt" "Dark theme" "title" "termini — dark" "w" 680) }}
+        <figcaption><b>{{ partial "termini/t.html" (dict "zh" "深色主题" "en" "The dark theme") }}</b><span>DARK / DARK+</span></figcaption>
       </figure>
     </div>
   </section>
@@ -237,16 +285,15 @@
   <!-- ================= 定价 ================= -->
   <section class="tm-wrap tm-section" id="pricing">
     <div class="tm-section-head center reveal">
-      <span class="tm-kicker">{{ partial "termini/t.html" (dict "zh" "定价" "en" "Pricing") }}</span>
+      <span class="tm-kicker">03 / {{ partial "termini/t.html" (dict "zh" "定价" "en" "Pricing") }}</span>
       <h2>{{ partial "termini/t.html" (dict "zh" "基础功能永久免费，Pro 由你自己决定" "en" "The core is free forever — Pro is your call") }}</h2>
       <p>{{ partial "termini/t.html" (dict
         "zh" "不需要账号，不看广告，不绑定套餐。Pro 是应用内的可选订阅，由微软商店统一处理付款与续订。"
-        "en" "No account, no ads, no forced bundle. Pro is an optional in-app subscription — billing and renewals are handled by the Microsoft Store.") }}
-      </p>
+        "en" "No account, no ads, no forced bundle. Pro is an optional in-app subscription — billing and renewals are handled by the Microsoft Store.") }}</p>
     </div>
 
     <div class="tm-pricing">
-      <div class="tm-plan reveal">
+      <article class="tm-plan reveal">
         <div class="tm-plan-head">
           <h3>{{ partial "termini/t.html" (dict "zh" "免费版" "en" "Free") }}</h3>
           <span class="tm-plan-price"><b>¥0</b></span>
@@ -263,11 +310,11 @@
         <a class="tm-btn tm-btn-ghost" href="{{ $store }}" target="_blank" rel="noopener">
           {{ partial "termini/t.html" (dict "zh" "免费获取" "en" "Get it free") }}
         </a>
-      </div>
+      </article>
 
-      <div class="tm-plan is-pro reveal" style="--d: 100ms">
+      <article class="tm-plan is-pro reveal" style="--d: 100ms">
         <div class="tm-plan-head">
-          <h3>{{ partial "termini/t.html" (dict "zh" "Pro 订阅" "en" "Pro subscription") }}</h3>
+          <h3>{{ partial "termini/t.html" (dict "zh" "Pro 订阅" "en" "Pro subscription") }}<span class="tm-plan-tag">{{ partial "termini/t.html" (dict "zh" "可选" "en" "OPTIONAL") }}</span></h3>
           <span class="tm-plan-price"><b>$1.69</b> {{ partial "termini/t.html" (dict "zh" "/ 月起" "en" "/ month") }}</span>
         </div>
         <p class="tm-plan-sub">{{ partial "termini/t.html" (dict "zh" "在应用内通过微软商店购买，随时可取消" "en" "Bought inside the app via Microsoft Store — cancel any time") }}</p>
@@ -281,45 +328,36 @@
         <a class="tm-btn tm-btn-primary" href="{{ $store }}" target="_blank" rel="noopener">
           {{ partial "termini/t.html" (dict "zh" "在商店中查看" "en" "View on the Store") }}
         </a>
-      </div>
+      </article>
     </div>
 
-    <div class="tm-plans-row reveal">
-      <div class="tm-plan-chip">
-        <b>$1.69</b>
-        <span>{{ partial "termini/t.html" (dict "zh" "月付" "en" "Monthly") }}</span>
-      </div>
-      <div class="tm-plan-chip">
-        <b>$4.69</b>
-        <span>{{ partial "termini/t.html" (dict "zh" "季付（3 个月）" "en" "Quarterly (3 months)") }}</span>
-      </div>
-      <div class="tm-plan-chip">
-        <b>$17.49</b>
-        <span>{{ partial "termini/t.html" (dict "zh" "年付" "en" "Yearly") }}</span>
-      </div>
+    <div class="tm-rates reveal">
+      <div><b>$1.69</b><span>{{ partial "termini/t.html" (dict "zh" "月付 / MONTHLY" "en" "Monthly") }}</span></div>
+      <div><b>$4.69</b><span>{{ partial "termini/t.html" (dict "zh" "季付 / QUARTERLY" "en" "Quarterly (3 months)") }}</span></div>
+      <div><b>$17.49</b><span>{{ partial "termini/t.html" (dict "zh" "年付 / YEARLY" "en" "Yearly") }}</span></div>
     </div>
 
-    <p class="tm-pricing-note reveal">
+    <p class="tm-note reveal">
       {{ partial "termini/t.html" (dict
         "zh" "以上为美元标价，实际价格以微软商店按地区与税费显示为准。续订与退款都由商店处理，在商店里即可取消订阅。"
         "en" "Prices are listed in US dollars; the Store shows the actual local price including tax. Renewals and refunds are handled by the Store, and the subscription can be cancelled there.") }}
     </p>
 
-    <div class="tm-showcase reveal" style="margin-top: 3rem; border-top: 1px solid var(--tm-border);">
-      <div class="tm-showcase-copy">
+    <div class="tm-store-row reveal">
+      <div class="tm-store-copy">
+        <span class="tm-panel-index">STORE ADD-ON</span>
         <h3>{{ partial "termini/t.html" (dict "zh" "省心的付款与续订" "en" "Billing that stays out of the way") }}</h3>
         <p>{{ partial "termini/t.html" (dict
           "zh" "订阅作为商店的附加组件售卖，付款与续订都在商店内完成——不需要注册账号，也不会在应用里留下支付信息。"
-          "en" "The subscription is sold as a Store add-on: payment and renewals both happen in the Store — no account to register, no payment details kept in the app.") }}
-        </p>
+          "en" "The subscription is sold as a Store add-on: payment and renewals both happen in the Store — no account to register, no payment details kept in the app.") }}</p>
         <ul class="tm-points">
           <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "付款方式沿用商店里已有的方式" "en" "You pay the way you already pay in the Store") }}</span></li>
           <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "随时在商店里取消订阅" "en" "Cancel the subscription in the Store at any time") }}</span></li>
           <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "卸载即清空全部本地数据" "en" "Uninstalling removes every trace of your local data") }}</span></li>
         </ul>
       </div>
-      <div class="tm-showcase-media">
-        {{ partial "termini/window.html" (dict "img" ($storeShot.Resize "760x") "alt" "Microsoft Store listing" "w" 760) }}
+      <div class="tm-store-media">
+        {{ partial "termini/window.html" (dict "img" ($storeShot.Resize "760x") "alt" "Microsoft Store listing" "title" "microsoft store — termini" "w" 760) }}
         <p class="tm-shot-cap">{{ partial "termini/t.html" (dict "zh" "微软商店中的应用页" "en" "The app page on the Microsoft Store") }}</p>
       </div>
     </div>
@@ -328,20 +366,22 @@
   <!-- ================= 下载 ================= -->
   <section class="tm-wrap tm-section" id="download">
     <div class="tm-section-head center reveal">
-      <span class="tm-kicker">{{ partial "termini/t.html" (dict "zh" "下载" "en" "Download") }}</span>
+      <span class="tm-kicker">04 / {{ partial "termini/t.html" (dict "zh" "下载" "en" "Download") }}</span>
       <h2>{{ partial "termini/t.html" (dict "zh" "三个平台，功能一致" "en" "Three platforms, one feature set") }}</h2>
       <p>{{ partial "termini/t.html" (dict
         "zh" "Windows 版在微软商店上架，可在应用内订阅 Pro；macOS 与 Linux 版提供直接下载的安装包，基础功能永久免费。"
-        "en" "The Windows build is on the Microsoft Store and can buy the Pro subscription inside the app; the macOS and Linux builds are plain downloads, with everything in the core free forever.") }}
-      </p>
+        "en" "The Windows build is on the Microsoft Store and can buy the Pro subscription inside the app; the macOS and Linux builds are plain downloads, with everything in the core free forever.") }}</p>
     </div>
 
-    <div class="tm-grid reveal">
-      <div class="tm-card tm-dl">
-        <div class="tm-dl-head">
-          <span class="tm-dl-os">Windows</span>
-          <span class="tm-dl-tag">x86-64</span>
-        </div>
+    <div class="tm-release reveal">
+      <span>RELEASE MANIFEST</span>
+      <b>v{{ $ver }}</b>
+      <span>windows · macos · linux</span>
+    </div>
+
+    <div class="tm-downloads">
+      <article class="tm-card tm-dl reveal">
+        <div class="tm-dl-head"><span class="tm-dl-os">Windows</span><span class="tm-dl-tag">x86-64</span></div>
         <p class="tm-dl-note">{{ partial "termini/t.html" (dict
           "zh" "在微软商店获取，免费版永久可用；Pro 订阅在应用内购买。"
           "en" "Get it from the Microsoft Store — the core is free to use, and Pro is bought inside the app.") }}
@@ -351,13 +391,10 @@
             {{ partial "termini/t.html" (dict "zh" "从 Microsoft Store 获取" "en" "Microsoft Store") }}
           </a>
         </div>
-      </div>
+      </article>
 
-      <div class="tm-card tm-dl">
-        <div class="tm-dl-head">
-          <span class="tm-dl-os">macOS</span>
-          <span class="tm-dl-tag">11.0+</span>
-        </div>
+      <article class="tm-card tm-dl reveal" style="--d: 80ms">
+        <div class="tm-dl-head"><span class="tm-dl-os">macOS</span><span class="tm-dl-tag">11.0+</span></div>
         <p class="tm-dl-note">{{ partial "termini/t.html" (dict
           "zh" "Intel 与 Apple Silicon 需要分别下载；打开 .dmg 后把应用拖进应用程序文件夹即可。"
           "en" "Intel and Apple Silicon are separate downloads; open the .dmg and drag the app into your Applications folder.") }}
@@ -370,13 +407,10 @@
             {{ partial "termini/t.html" (dict "zh" "Apple Silicon 版 .dmg" "en" "Apple Silicon .dmg") }}
           </a>
         </div>
-      </div>
+      </article>
 
-      <div class="tm-card tm-dl">
-        <div class="tm-dl-head">
-          <span class="tm-dl-os">Linux</span>
-          <span class="tm-dl-tag">x86-64 / arm64</span>
-        </div>
+      <article class="tm-card tm-dl reveal" style="--d: 160ms">
+        <div class="tm-dl-head"><span class="tm-dl-os">Linux</span><span class="tm-dl-tag">x86-64 / arm64</span></div>
         <p class="tm-dl-note">{{ partial "termini/t.html" (dict
           "zh" "deb 用于 Debian、Ubuntu，rpm 用于 Fedora、RHEL 与 openSUSE。"
           "en" "deb for Debian and Ubuntu, rpm for Fedora, RHEL and openSUSE.") }}
@@ -395,10 +429,10 @@
             {{ partial "termini/t.html" (dict "zh" "arm64 .rpm" "en" "arm64 .rpm") }}
           </a>
         </div>
-      </div>
+      </article>
     </div>
 
-    <p class="tm-pricing-note reveal">
+    <p class="tm-note reveal">
       {{ partial "termini/t.html" (dict
         "zh" "macOS 与 Linux 版包含全部基础功能，不含 Pro 订阅 —— 订阅目前仅在微软商店版提供。macOS 版尚未签名公证，首次打开若提示无法验证开发者，可在「系统设置 → 隐私与安全」中点「仍要打开」。"
         "en" "The macOS and Linux builds include everything in the core; the Pro subscription is currently only available in the Microsoft Store build. The macOS build is not signed or notarized yet — if macOS refuses to open it the first time, allow it under System Settings → Privacy & Security.") }}
@@ -408,35 +442,22 @@
   <!-- ================= 隐私 ================= -->
   <section class="tm-wrap tm-section" id="privacy">
     <div class="tm-privacy reveal">
-      <div>
-        <span class="tm-kicker">{{ partial "termini/t.html" (dict "zh" "隐私" "en" "Privacy") }}</span>
+      <div class="tm-privacy-copy">
+        <span class="tm-kicker">05 / {{ partial "termini/t.html" (dict "zh" "隐私" "en" "Privacy") }}</span>
         <h2>{{ partial "termini/t.html" (dict "zh" "数据留在你本机" "en" "Your data stays on your machine") }}</h2>
         <p>{{ partial "termini/t.html" (dict
           "zh" "连接、分组、片段、转发规则与设置全部存放在本机的 SQLite 数据库里；密码、私钥与口令经操作系统密钥库加密保存。除了你主动连接的主机之外，Termini 不与任何服务器通信。"
-          "en" "Connections, groups, snippets, tunnels and settings all live in a local SQLite database; passwords, private keys and passphrases are encrypted through the operating system keystore. Apart from the hosts you connect to yourself, Termini talks to nothing else.") }}
-        </p>
+          "en" "Connections, groups, snippets, tunnels and settings all live in a local SQLite database; passwords, private keys and passphrases are encrypted through the operating system keystore. Apart from the hosts you connect to yourself, Termini talks to nothing else.") }}</p>
         <p>{{ partial "termini/t.html" (dict
           "zh" "可选的 GitHub 登录完全由你主动发起，令牌不会离开这台设备。"
-          "en" "The optional GitHub sign-in is user-initiated and the token never leaves the device.") }}
-        </p>
+          "en" "The optional GitHub sign-in is user-initiated and the token never leaves the device.") }}</p>
+        <div class="tm-boundary"><span>┌─ THIS DEVICE ───────────────────────┐</span><span>└──────────────────────────────────────┘</span></div>
       </div>
       <div class="tm-privacy-mark">
-        <div>
-          <b>{{ partial "termini/t.html" (dict "zh" "遥测 / 统计" "en" "Telemetry / analytics") }}</b>
-          <span>{{ partial "termini/t.html" (dict "zh" "无" "en" "None") }}</span>
-        </div>
-        <div>
-          <b>{{ partial "termini/t.html" (dict "zh" "云端账号" "en" "Cloud account") }}</b>
-          <span>{{ partial "termini/t.html" (dict "zh" "不需要" "en" "Not required") }}</span>
-        </div>
-        <div>
-          <b>{{ partial "termini/t.html" (dict "zh" "数据存放" "en" "Data storage") }}</b>
-          <span>{{ partial "termini/t.html" (dict "zh" "本机 SQLite" "en" "Local SQLite") }}</span>
-        </div>
-        <div>
-          <b>{{ partial "termini/t.html" (dict "zh" "对外通信" "en" "Outbound traffic") }}</b>
-          <span>{{ partial "termini/t.html" (dict "zh" "仅你连接的主机" "en" "Only the hosts you connect to") }}</span>
-        </div>
+        <div><b>{{ partial "termini/t.html" (dict "zh" "遥测 / 统计" "en" "Telemetry / analytics") }}</b><span>{{ partial "termini/t.html" (dict "zh" "无" "en" "None") }}</span></div>
+        <div><b>{{ partial "termini/t.html" (dict "zh" "云端账号" "en" "Cloud account") }}</b><span>{{ partial "termini/t.html" (dict "zh" "不需要" "en" "Not required") }}</span></div>
+        <div><b>{{ partial "termini/t.html" (dict "zh" "数据存放" "en" "Data storage") }}</b><span>{{ partial "termini/t.html" (dict "zh" "本机 SQLite" "en" "Local SQLite") }}</span></div>
+        <div><b>{{ partial "termini/t.html" (dict "zh" "对外通信" "en" "Outbound traffic") }}</b><span>{{ partial "termini/t.html" (dict "zh" "仅你连接的主机" "en" "Only the hosts you connect to") }}</span></div>
       </div>
     </div>
   </section>
@@ -444,16 +465,18 @@
   <!-- ================= 结尾 CTA ================= -->
   <section class="tm-wrap">
     <div class="tm-final reveal">
+      <div class="tm-final-mark" aria-hidden="true">&gt;_</div>
       <h2>{{ partial "termini/t.html" (dict "zh" "先试起来" "en" "Give it a try") }}</h2>
       <p>{{ partial "termini/t.html" (dict
         "zh" "三个平台的基础功能都永久免费。Pro 是微软商店版里单独购买的订阅，随时可以在商店里取消。"
         "en" "Everything in the core is free on all three platforms. Pro is a separate subscription in the Microsoft Store build, and you can cancel it there at any time.") }}
       </p>
-      <div class="tm-hero-cta">
+      <div class="tm-hero-actions">
         <a class="tm-btn tm-btn-primary" href="{{ $store }}" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
           {{ partial "termini/t.html" (dict "zh" "从 Microsoft Store 获取" "en" "Get it on Microsoft Store") }}
         </a>
+        <a class="tm-inline-link" href="#download">{{ partial "termini/t.html" (dict "zh" "或下载 macOS / Linux 版 →" "en" "Or grab macOS / Linux →") }}</a>
       </div>
     </div>
   </section>
@@ -461,10 +484,10 @@
   <!-- ================= 页脚 ================= -->
   <footer class="tm-footer">
     <div class="tm-wrap tm-footer-inner">
-      <span>© 2026 ifindv · Termini</span>
+      <span>© 2026 ifindv · Termini <i>v{{ $ver }}</i></span>
       <div class="tm-footer-links">
         <a href="#download">{{ partial "termini/t.html" (dict "zh" "下载" "en" "Download") }}</a>
-        <a href="{{ $store }}" target="_blank" rel="noopener">{{ partial "termini/t.html" (dict "zh" "Microsoft Store" "en" "Microsoft Store") }}</a>
+        <a href="{{ $store }}" target="_blank" rel="noopener">Microsoft Store ↗</a>
         <a href="#top">{{ partial "termini/t.html" (dict "zh" "回到顶部" "en" "Back to top") }}</a>
       </div>
     </div>

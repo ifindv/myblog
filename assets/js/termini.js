@@ -1,5 +1,5 @@
 /* ============================================================
-   Termini 落地页 —— 语言 / 主题切换 + 滚动浮现 + 阅读进度
+   Termini 落地页 —— 语言 / 主题切换 + 导航高亮 + 滚动浮现 + 阅读进度
    语言与主题都写在 <html> 的 data-* 上，样式表据此显隐。
    ============================================================ */
 
@@ -24,6 +24,7 @@
   function setLang(lang) {
     lang = lang === 'en' ? 'en' : 'zh';
     root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
     store('termini-lang', lang);
     var buttons = document.querySelectorAll('[data-lang-set]');
     for (var i = 0; i < buttons.length; i++) {
@@ -36,7 +37,9 @@
   function setTheme(theme) {
     theme = theme === 'light' ? 'light' : 'dark';
     root.setAttribute('data-theme', theme);
-    store('termini-theme', theme);
+    store('termini-theme-v2', theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1220' : '#ffffff');
   }
 
   /* ---------------- 滚动浮现 ---------------- */
@@ -58,13 +61,13 @@
           observer.unobserve(entry.target);
         });
       },
-      { rootMargin: '0px 0px -12% 0px', threshold: 0.08 }
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.08 }
     );
 
     for (var j = 0; j < items.length; j++) observer.observe(items[j]);
   }
 
-  /* ---------------- 导航吸顶 + 阅读进度 ---------------- */
+  /* ---------------- 导航高亮 + 阅读进度 ---------------- */
 
   function initScroll() {
     var nav = document.getElementById('tm-nav');
@@ -97,6 +100,34 @@
     update();
   }
 
+  function initNavHighlight() {
+    var links = document.querySelectorAll('.tm-nav-links a[href^="#"]');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+
+    var targets = {};
+    for (var i = 0; i < links.length; i++) {
+      var id = links[i].getAttribute('href').slice(1);
+      var section = document.getElementById(id);
+      if (section) targets[id] = links[i];
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          for (var i = 0; i < links.length; i++) links[i].classList.remove('is-active');
+          var active = targets[entry.target.id];
+          if (active) active.classList.add('is-active');
+        });
+      },
+      { rootMargin: '-30% 0px -60% 0px', threshold: 0 }
+    );
+
+    Object.keys(targets).forEach(function (id) {
+      observer.observe(document.getElementById(id));
+    });
+  }
+
   /* ---------------- 事件绑定 ---------------- */
 
   document.addEventListener('click', function (e) {
@@ -118,4 +149,5 @@
   setTheme(root.getAttribute('data-theme'));
   initReveal();
   initScroll();
+  initNavHighlight();
 })();
