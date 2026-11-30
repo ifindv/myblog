@@ -128,6 +128,28 @@
     });
   }
 
+  /* ---------------- 视频全屏 ---------------- */
+
+  function initVideoFullscreen() {
+    var box = document.querySelector('.tm-hero-video');
+    var video = box ? box.querySelector('video') : null;
+    var button = box ? box.querySelector('.tm-video-fullscreen') : null;
+    if (!box || !video) return;
+
+    function toggle() {
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else if (box.requestFullscreen) {
+        box.requestFullscreen();
+      } else if (video.webkitEnterFullscreen) {
+        video.webkitEnterFullscreen();
+      }
+    }
+
+    video.addEventListener('click', toggle);
+    if (button) button.addEventListener('click', toggle);
+  }
+
   /* ---------------- 事件绑定 ---------------- */
 
   document.addEventListener('click', function (e) {
@@ -150,4 +172,5 @@
   initReveal();
   initScroll();
   initNavHighlight();
+  initVideoFullscreen();
 })();

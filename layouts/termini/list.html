@@ -2,6 +2,8 @@
   {{/* Termini 产品落地页 —— 独立文档，不套博客框架 */}}
 
   {{ $store := "https://apps.microsoft.com/store/detail/9MZ5VWT9L6J6?cid=DevShareMCLPCS" }}
+  {{ $video := "https://www.bilibili.com/video/BV1S6sV6SEP1/?spm_id_from=333.1387.homepage.video_card.click&vd_source=040134d62742f99c3e2f7c1e013d5ddf" }}
+  {{ $youtube := "https://youtu.be/o6Xox1_cdqA?si=jrHX7q2Lc_wE0B3w" }}
   {{/* 版本号与下载地址在 data/termini.yaml 里，发版时只改那一个文件 */}}
   {{ $ver := hugo.Data.termini.version }}
   {{ $dl := hugo.Data.termini.downloads }}
@@ -71,13 +73,7 @@
   <header class="tm-hero" id="top">
     <div class="tm-wrap tm-hero-grid">
       <div class="tm-hero-copy">
-        <div class="tm-eyebrow reveal">
-          <span class="tm-led" aria-hidden="true"></span>
-          <span class="tm-tag">v{{ $ver }}</span>
-          <span>{{ partial "termini/t.html" (dict "zh" "Windows / macOS / Linux" "en" "Windows / macOS / Linux") }}</span>
-        </div>
-
-        <h1 class="reveal" style="--d: 60ms">
+        <h1 class="reveal">
           {{ partial "termini/t.html" (dict "zh" "把每一个连接，" "en" "Every connection,") }}<em>{{ partial "termini/t.html" (dict "zh" "收进同一个终端。" "en" "in one terminal.") }}</em>
         </h1>
 
@@ -106,26 +102,24 @@
       </div>
 
       <div class="tm-hero-visual reveal" style="--d: 300ms">
-        <div class="tm-hero-screen">
-          {{ partial "termini/window.html" (dict "img" ($multiTab.Resize "1120x") "alt" "Termini multi-tab sessions" "title" "termini — hd900" "loading" "eager" "w" 1120) }}
+        <div class="tm-hero-video">
+          <video
+            src="{{ "/media/termini-demo.mp4" | relURL }}"
+            poster="{{ "/media/termini-demo-poster.jpg" | relURL }}"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"></video>
+          <button class="tm-video-fullscreen" type="button" aria-label="全屏播放 / Fullscreen" title="全屏 / Fullscreen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+          </button>
         </div>
-        <div class="tm-float-note" aria-hidden="true">
-          <b>LOCAL FIRST</b>
-          <span>{{ partial "termini/t.html" (dict "zh" "本机 SQLite · 系统密钥库" "en" "Local SQLite · OS keystore") }}</span>
-        </div>
-        <div class="tm-hero-stats" aria-hidden="true">
-          <div><b>04</b><span>{{ partial "termini/t.html" (dict "zh" "连接类型" "en" "Connection types") }}</span></div>
-          <div><b>∞</b><span>{{ partial "termini/t.html" (dict "zh" "本地会话" "en" "Local sessions") }}</span></div>
-          <div><b>00</b><span>{{ partial "termini/t.html" (dict "zh" "遥测事件" "en" "Telemetry events") }}</span></div>
+        <div class="tm-video-links">
+          <a class="tm-video-link" href="{{ $video }}" target="_blank" rel="noopener">Bilibili ↗</a>
+          <a class="tm-video-link" href="{{ $youtube }}" target="_blank" rel="noopener">YouTube ↗</a>
         </div>
       </div>
-    </div>
-    <div class="tm-wrap">
-      <p class="tm-shot-cap reveal" style="--d: 360ms">
-        {{ partial "termini/t.html" (dict
-          "zh" "主界面：SSH、串口与本地 shell 并排为标签，底部常驻日志与文件入口。"
-          "en" "The main window: SSH, serial and local shells as tabs, with log and files always one click away.") }}
-      </p>
     </div>
   </header>
 
