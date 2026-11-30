@@ -128,6 +128,47 @@
     });
   }
 
+  /* ---------------- 功能页签自动播放 ---------------- */
+
+  function initFeatureTabs() {
+    var consoleEl = document.querySelector('.tm-console');
+    var radios = document.querySelectorAll('input[name="tm-feature"]');
+    if (!consoleEl || radios.length < 2 || reduceMotion) return;
+
+    var index = 0;
+    var timer = null;
+    var stopped = false;
+    var visible = true;
+
+    for (var i = 0; i < radios.length; i++) {
+      if (radios[i].checked) index = i;
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          visible = entries[0].isIntersecting;
+        },
+        { threshold: 0.1 }
+      );
+      observer.observe(consoleEl);
+    }
+
+    function stop() {
+      stopped = true;
+      if (timer) clearInterval(timer);
+    }
+
+    consoleEl.addEventListener('pointerdown', stop);
+    consoleEl.addEventListener('keydown', stop);
+
+    timer = setInterval(function () {
+      if (stopped || document.hidden || !visible) return;
+      index = (index + 1) % radios.length;
+      radios[index].checked = true;
+    }, 3600);
+  }
+
   /* ---------------- 视频全屏 ---------------- */
 
   function initVideoFullscreen() {
@@ -172,5 +213,6 @@
   initReveal();
   initScroll();
   initNavHighlight();
+  initFeatureTabs();
   initVideoFullscreen();
 })();

@@ -29,6 +29,7 @@
     (dict "k" "ACCOUNT" "zh" "无需云端账号" "en" "No cloud account needed")
     (dict "k" "SESSIONS" "zh" "多标签会话" "en" "Multi-tab sessions")
     (dict "k" "TRANSFER" "zh" "SFTP 文件传输" "en" "SFTP built in")
+    (dict "k" "ZMODEM" "zh" "ZMODEM 传输" "en" "ZMODEM transfer" "note" "串口直连上传下载，无需额外工具 / Upload and download over serial without extra tools")
     (dict "k" "WORKSPACE" "zh" "工作区记忆" "en" "Workspace memory" "note" "应用重新打开时自动恢复上次关闭时的标签 / Restore the tabs you had open when the app last closed")
     (dict "k" "RECONNECT" "zh" "智能重连" "en" "Smart reconnect" "note" "SSH 断线后自动尝试重连 / Automatically retries an SSH connection after it drops")
     (dict "k" "GROUPS" "zh" "分组卡片管理" "en" "Group card management" "note" "按分组整理、折叠与排序连接卡片 / Organize, collapse and reorder connection cards by group")
@@ -153,10 +154,10 @@
   <section class="tm-wrap tm-section" id="features">
     <div class="tm-section-head reveal">
       <span class="tm-kicker">01 / {{ partial "termini/t.html" (dict "zh" "功能" "en" "Features") }}</span>
-      <h2>{{ partial "termini/t.html" (dict "zh" "工作台式终端，而不是一堆窗口" "en" "A workbench, not a pile of windows") }}</h2>
+      <h2>{{ partial "termini/t.html" (dict "zh" "Termini，就是你的工作台。" "en" "Termini is your workbench.") }}</h2>
       <p>{{ partial "termini/t.html" (dict
-        "zh" "连接、传输、转发、检索与日志并排放在同一个界面里。下面五个面板，点一下切换。"
-        "en" "Connections, transfers, tunnels, search and logs sit side by side. Click through the five panels below.") }}</p>
+        "zh" "连接、传输、检索与日志，同屏完成。"
+        "en" "Connect, transfer, search and log on one screen.") }}</p>
     </div>
 
     <div class="tm-console reveal">
@@ -198,9 +199,10 @@
             <span class="tm-panel-index">02 / FILES</span>
             <h3>{{ partial "termini/t.html" (dict "zh" "SFTP 就在手边" "en" "SFTP within reach") }}</h3>
             <p>{{ partial "termini/t.html" (dict
-              "zh" "不用另开工具。抽屉式面板带面包屑路径，列出、上传、下载、重命名、新建目录与删除都在同一块地方完成。"
-              "en" "No second tool needed. The drawer lists, uploads, downloads, renames, creates and deletes — all from the same panel.") }}</p>
+              "zh" "不用另开工具。SFTP 既能在抽屉面板里随手操作，也能开成独立窗口；列出、上传、下载、重命名、新建目录与删除都在同一处完成。"
+              "en" "No second tool needed. SFTP works as a quick drawer or in its own window — list, upload, download, rename, create folders and delete, all in one place.") }}</p>
             <ul class="tm-points">
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "抽屉面板与独立窗口两种视图" "en" "Drawer panel or standalone window") }}</span></li>
               <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "复用已有的 SSH 连接，无需二次认证" "en" "Reuses the SSH connection you already have — no second sign-in") }}</span></li>
               <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "多文件上传 / 下载，支持从桌面直接拖入" "en" "Multi-file upload and download, plus drag-and-drop from the desktop") }}</span></li>
               <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "路径面包屑随时回退到上层目录" "en" "Breadcrumbs take you back up the tree at any time") }}</span></li>
@@ -216,12 +218,12 @@
             <span class="tm-panel-index">03 / LOGS</span>
             <h3>{{ partial "termini/t.html" (dict "zh" "会话日志追踪" "en" "Session log tracking") }}</h3>
             <p>{{ partial "termini/t.html" (dict
-              "zh" "SSH 与串口会话都能把终端输出实时写入文件，滚动缓冲落盘，事后可沿时间线复查。串口连接仍可配置波特率、数据位、校验位与流控，并支持 ZMODEM 传输。"
-              "en" "Both SSH and serial sessions can stream terminal output to a file with a rolling buffer, so you can replay what happened later. Serial connections still expose baud rate, data bits, parity and flow control, plus ZMODEM transfers.") }}</p>
+              "zh" "SSH 与串口会话都能把终端输出实时写入文件，滚动缓冲落盘，事后可沿时间线复查。"
+              "en" "Both SSH and serial sessions can stream terminal output to a file with a rolling buffer, so you can replay what happened later.") }}</p>
             <ul class="tm-points">
               <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "SSH / 串口会话均可开启日志追踪" "en" "Logging is available for both SSH and serial sessions") }}</span></li>
               <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "输出实时落盘，滚动缓冲避免文件无限增长" "en" "Output streams to disk with a rolling buffer that keeps files bounded") }}</span></li>
-              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "串口仍支持自动识别、ZMODEM 上传下载" "en" "Serial still auto-detects devices and supports ZMODEM upload and download") }}</span></li>
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "事后按时间线回放，便于排查问题" "en" "Replay the timeline later when debugging an issue") }}</span></li>
             </ul>
           </div>
           <div class="tm-panel-media">

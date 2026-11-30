@@ -612,7 +612,7 @@ html[data-theme="light"] .tm-icon-btn .tm-sun { display: none; }
 .tm-ticker-inner {
   display: flex;
   width: max-content;
-  animation: tm-ticker-scroll 78s linear infinite;
+  animation: tm-ticker-scroll 83s linear infinite;
 }
 
 .tm-ticker:hover .tm-ticker-inner,
