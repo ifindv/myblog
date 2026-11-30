@@ -12,11 +12,22 @@
   {{ $sftp := resources.Get "img/termini/sftp.png" }}
   {{ $connTypes := resources.Get "img/termini/connection-types-detail.png" }}
   {{ $paletteDetail := resources.Get "img/termini/palette-detail.png" }}
-  {{ $settingsDetail := resources.Get "img/termini/settings-detail.png" }}
   {{ $serial := resources.Get "img/termini/serial.png" }}
   {{ $storeShot := resources.Get "img/termini/store.png" }}
 
   {{ $check := `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>` }}
+
+  {{/* 循环横幅上的小功能点，改这里即可增减 */}}
+  {{ $facts := slice
+    (dict "k" "STORAGE" "zh" "本机 SQLite" "en" "Local SQLite")
+    (dict "k" "SECRETS" "zh" "系统密钥库" "en" "OS keystore")
+    (dict "k" "SYNC" "zh" "不经过云端" "en" "No cloud hop")
+    (dict "k" "LICENSE" "zh" "核心永久免费" "en" "Core free forever")
+    (dict "k" "TELEMETRY" "zh" "无遥测" "en" "No telemetry")
+    (dict "k" "ACCOUNT" "zh" "不需要云端账号" "en" "No cloud account")
+    (dict "k" "SESSIONS" "zh" "多标签会话" "en" "Multi-tab sessions")
+    (dict "k" "TRANSFER" "zh" "SFTP 文件传输" "en" "SFTP built in")
+  }}
 
   <!-- ================= 导航 ================= -->
   <nav class="tm-nav" id="tm-nav">
@@ -110,13 +121,27 @@
     </div>
   </header>
 
-  <!-- ================= 概览条 ================= -->
+  <!-- ================= 循环横幅 ================= -->
   <section class="tm-wrap">
-    <div class="tm-strip reveal">
-      <div><span>STORAGE</span><b>{{ partial "termini/t.html" (dict "zh" "本机 SQLite" "en" "Local SQLite") }}</b></div>
-      <div><span>SECRETS</span><b>{{ partial "termini/t.html" (dict "zh" "系统密钥库" "en" "OS keystore") }}</b></div>
-      <div><span>SYNC</span><b>{{ partial "termini/t.html" (dict "zh" "不经过云端" "en" "No cloud hop") }}</b></div>
-      <div><span>LICENSE</span><b>{{ partial "termini/t.html" (dict "zh" "核心永久免费" "en" "Core free forever") }}</b></div>
+    <div class="tm-ticker reveal" aria-label="Termini highlights">
+      <div class="tm-ticker-inner">
+        <div class="tm-ticker-track">
+          {{ range $facts }}
+          <div class="tm-ticker-item">
+            <span>{{ .k }}</span>
+            <b>{{ partial "termini/t.html" (dict "zh" .zh "en" .en) }}</b>
+          </div>
+          {{ end }}
+        </div>
+        <div class="tm-ticker-track" aria-hidden="true">
+          {{ range $facts }}
+          <div class="tm-ticker-item">
+            <span>{{ .k }}</span>
+            <b>{{ partial "termini/t.html" (dict "zh" .zh "en" .en) }}</b>
+          </div>
+          {{ end }}
+        </div>
+      </div>
     </div>
   </section>
 
@@ -126,8 +151,8 @@
       <span class="tm-kicker">01 / {{ partial "termini/t.html" (dict "zh" "功能" "en" "Features") }}</span>
       <h2>{{ partial "termini/t.html" (dict "zh" "工作台式终端，而不是一堆窗口" "en" "A workbench, not a pile of windows") }}</h2>
       <p>{{ partial "termini/t.html" (dict
-        "zh" "连接、传输、转发与日志并排放在同一个界面里。下面四个面板，点一下切换。"
-        "en" "Connections, transfers, tunnels and logs sit side by side. Click through the four panels below.") }}</p>
+        "zh" "连接、传输、转发、检索与日志并排放在同一个界面里。下面五个面板，点一下切换。"
+        "en" "Connections, transfers, tunnels, search and logs sit side by side. Click through the five panels below.") }}</p>
     </div>
 
     <div class="tm-console reveal">
@@ -135,12 +160,14 @@
       <input class="tm-radio" type="radio" name="tm-feature" id="tm-f2">
       <input class="tm-radio" type="radio" name="tm-feature" id="tm-f3">
       <input class="tm-radio" type="radio" name="tm-feature" id="tm-f4">
+      <input class="tm-radio" type="radio" name="tm-feature" id="tm-f5">
 
       <div class="tm-console-tabs" aria-label="Features">
         <label class="tm-tab" for="tm-f1"><span>01</span><b>{{ partial "termini/t.html" (dict "zh" "多会话标签" "en" "Tabs") }}</b><small>SESSIONS</small></label>
         <label class="tm-tab" for="tm-f2"><span>02</span><b>{{ partial "termini/t.html" (dict "zh" "文件传输" "en" "SFTP") }}</b><small>FILES</small></label>
-        <label class="tm-tab" for="tm-f3"><span>03</span><b>{{ partial "termini/t.html" (dict "zh" "串口与日志" "en" "Serial") }}</b><small>DEVICE</small></label>
-        <label class="tm-tab" for="tm-f4"><span>04</span><b>{{ partial "termini/t.html" (dict "zh" "统一入口" "en" "Launcher") }}</b><small>MENU</small></label>
+        <label class="tm-tab" for="tm-f3"><span>03</span><b>{{ partial "termini/t.html" (dict "zh" "日志追踪" "en" "Logging") }}</b><small>LOGS</small></label>
+        <label class="tm-tab" for="tm-f4"><span>04</span><b>{{ partial "termini/t.html" (dict "zh" "模糊检索" "en" "Search") }}</b><small>QUERY</small></label>
+        <label class="tm-tab" for="tm-f5"><span>05</span><b>{{ partial "termini/t.html" (dict "zh" "统一入口" "en" "Launcher") }}</b><small>MENU</small></label>
       </div>
 
       <div class="tm-console-body">
@@ -154,7 +181,7 @@
             <ul class="tm-points">
               <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "xterm.js 5 + WebGL 加速渲染" "en" "xterm.js 5 with WebGL-accelerated rendering") }}</span></li>
               <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "终端内搜索：区分大小写、全词匹配、方向可选" "en" "In-terminal search: case-sensitive, whole-word, either direction") }}</span></li>
-              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "会话日志：滚动缓冲写入文件" "en" "Session logging: rolling buffer written to a file") }}</span></li>
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "SSH / 串口会话日志：滚动缓冲写入文件" "en" "SSH and serial session logs: rolling buffer written to a file") }}</span></li>
             </ul>
           </div>
           <div class="tm-panel-media">
@@ -182,25 +209,43 @@
 
         <div class="tm-panel tm-p3">
           <div class="tm-panel-copy">
-            <span class="tm-panel-index">03 / DEVICE</span>
-            <h3>{{ partial "termini/t.html" (dict "zh" "串口连接与日志跟踪" "en" "Serial ports and log tracking") }}</h3>
+            <span class="tm-panel-index">03 / LOGS</span>
+            <h3>{{ partial "termini/t.html" (dict "zh" "会话日志追踪" "en" "Session log tracking") }}</h3>
             <p>{{ partial "termini/t.html" (dict
-              "zh" "波特率、数据位、校验位与流控可配置，ZMODEM 传输直接跑在串口链路上，串口日志同步落盘。"
-              "en" "Baud rate, data bits, parity and flow control are configurable, ZMODEM runs over the serial link, and the session log is written to disk.") }}</p>
+              "zh" "SSH 与串口会话都能把终端输出实时写入文件，滚动缓冲落盘，事后可沿时间线复查。串口连接仍可配置波特率、数据位、校验位与流控，并支持 ZMODEM 传输。"
+              "en" "Both SSH and serial sessions can stream terminal output to a file with a rolling buffer, so you can replay what happened later. Serial connections still expose baud rate, data bits, parity and flow control, plus ZMODEM transfers.") }}</p>
             <ul class="tm-points">
-              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "自动识别串口设备与常用波特率" "en" "Serial devices and common baud rates detected automatically") }}</span></li>
-              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "ZMODEM 上传下载，无需额外工具" "en" "ZMODEM upload and download without another tool") }}</span></li>
-              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "日志实时写入文件，便于事后排查" "en" "Logs stream to a file for later inspection") }}</span></li>
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "SSH / 串口会话均可开启日志追踪" "en" "Logging is available for both SSH and serial sessions") }}</span></li>
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "输出实时落盘，滚动缓冲避免文件无限增长" "en" "Output streams to disk with a rolling buffer that keeps files bounded") }}</span></li>
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "串口仍支持自动识别、ZMODEM 上传下载" "en" "Serial still auto-detects devices and supports ZMODEM upload and download") }}</span></li>
             </ul>
           </div>
           <div class="tm-panel-media">
-            {{ partial "termini/window.html" (dict "img" ($serial.Resize "760x") "alt" "Serial connection and log tracking" "title" "termini — com5" "w" 760) }}
+            {{ partial "termini/window.html" (dict "img" ($serial.Resize "760x") "alt" "Session log tracking" "title" "termini — session log" "w" 760) }}
           </div>
         </div>
 
         <div class="tm-panel tm-p4">
           <div class="tm-panel-copy">
-            <span class="tm-panel-index">04 / LAUNCHER</span>
+            <span class="tm-panel-index">04 / QUERY</span>
+            <h3>{{ partial "termini/t.html" (dict "zh" "模糊检索，一键直达" "en" "Fuzzy search, one keystroke away") }}</h3>
+            <p>{{ partial "termini/t.html" (dict
+              "zh" "一个搜索框同时找连接、串口、片段与转发规则，输入几个字母就能跳过去，不用再翻分组。"
+              "en" "One palette searches connections, serial ports, snippets and tunnels — a few letters is all it takes, with no browsing through groups.") }}</p>
+            <ul class="tm-points">
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "连接、串口、片段与转发规则统一检索" "en" "Connections, serial ports, snippets and tunnels in one palette") }}</span></li>
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "输入几个字母即可跳转，不必逐层展开分组" "en" "A few letters jump straight there, no expanding groups first") }}</span></li>
+              <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "结果来自本机连接库，不经过云端" "en" "Results come from the local library, never the cloud") }}</span></li>
+            </ul>
+          </div>
+          <div class="tm-panel-media">
+            {{ partial "termini/window.html" (dict "img" ($paletteDetail.Resize "760x") "alt" "Fuzzy search palette" "title" "termini — palette" "w" 760) }}
+          </div>
+        </div>
+
+        <div class="tm-panel tm-p5">
+          <div class="tm-panel-copy">
+            <span class="tm-panel-index">05 / LAUNCHER</span>
             <h3>{{ partial "termini/t.html" (dict "zh" "一个入口，四种连接" "en" "One menu, four kinds of connection") }}</h3>
             <p>{{ partial "termini/t.html" (dict
               "zh" "SSH、串口、本地终端、端口转发与命令片段，都从右上角的同一个入口新建，不用钻进设置页。"
@@ -218,40 +263,6 @@
       </div>
     </div>
 
-    <div class="tm-grid tm-mini-grid">
-      <article class="tm-card reveal">
-        {{ partial "termini/window.html" (dict "img" ($paletteDetail.Resize "560x") "alt" "Fuzzy search" "title" "termini — palette" "bar" false "w" 560) }}
-        <div class="tm-card-body">
-          <span class="tm-card-index">QUERY</span>
-          <h3>{{ partial "termini/t.html" (dict "zh" "模糊检索，一键直达" "en" "Fuzzy search, one keystroke away") }}</h3>
-          <p>{{ partial "termini/t.html" (dict
-            "zh" "一个搜索框同时找连接、串口、片段与转发规则，输入几个字母就能跳过去。"
-            "en" "One palette searches connections, serial ports, snippets and tunnels — a few letters is all it takes.") }}</p>
-        </div>
-      </article>
-
-      <article class="tm-card reveal" style="--d: 80ms">
-        {{ partial "termini/window.html" (dict "img" ($settingsDetail.Resize "560x") "alt" "Settings" "title" "termini — preferences" "bar" false "w" 560) }}
-        <div class="tm-card-body">
-          <span class="tm-card-index">CONFIG</span>
-          <h3>{{ partial "termini/t.html" (dict "zh" "配置丰富，中英文支持" "en" "Rich settings, Chinese and English") }}</h3>
-          <p>{{ partial "termini/t.html" (dict
-            "zh" "主题、字体、字号、光标、滚动缓冲与窗口透明度都能调，界面语言随时切换。"
-            "en" "Theme, font, size, cursor, scrollback and window opacity — with the interface language switchable at any time.") }}</p>
-        </div>
-      </article>
-
-      <article class="tm-card reveal" style="--d: 160ms">
-        {{ partial "termini/window.html" (dict "img" ($mainLight.Resize "560x") "alt" "Light theme" "title" "termini — light" "bar" false "w" 560) }}
-        <div class="tm-card-body">
-          <span class="tm-card-index">APPEARANCE</span>
-          <h3>{{ partial "termini/t.html" (dict "zh" "终端配色跟着界面走" "en" "Terminal palette follows the UI") }}</h3>
-          <p>{{ partial "termini/t.html" (dict
-            "zh" "切换主题时，终端配色、背景色与界面一起变；字体、字号与光标样式也能单独指定。"
-            "en" "Switch themes and the terminal palette changes with the interface; font, size and cursor stay independently configurable.") }}</p>
-        </div>
-      </article>
-    </div>
   </section>
 
   <!-- ================= 主题 ================= -->
