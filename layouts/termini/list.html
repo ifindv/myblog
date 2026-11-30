@@ -275,16 +275,15 @@
   <section class="tm-wrap tm-section" id="themes">
     <div class="tm-section-head center reveal">
       <span class="tm-kicker">02 / {{ partial "termini/t.html" (dict "zh" "主题" "en" "Themes") }}</span>
-      <h2>{{ partial "termini/t.html" (dict "zh" "浅色之外，还有深色" "en" "Light, dark, and dark-plus") }}</h2>
+      <h2>{{ partial "termini/t.html" (dict "zh" "浅色之外，还有深色" "en" "Light and dark") }}</h2>
       <p>{{ partial "termini/t.html" (dict
-        "zh" "三套主题随你切换，切换即时生效，不需要重启。"
-        "en" "Three themes, switched instantly without a restart.") }}</p>
+        "zh" "两套主题随你切换，切换即时生效，不需要重启。"
+        "en" "Two themes, switched instantly without a restart.") }}</p>
     </div>
 
     <div class="tm-swatches reveal" aria-hidden="true">
       <span><i class="tm-sw tm-sw-light"></i>LIGHT</span>
       <span><i class="tm-sw tm-sw-dark"></i>DARK</span>
-      <span><i class="tm-sw tm-sw-plus"></i>DARK+</span>
     </div>
 
     <div class="tm-theme-deck reveal">
@@ -294,7 +293,7 @@
       </figure>
       <figure class="tm-theme-cell">
         {{ partial "termini/window.html" (dict "img" ($mainDark.Resize "680x") "alt" "Dark theme" "title" "termini — dark" "w" 680) }}
-        <figcaption><b>{{ partial "termini/t.html" (dict "zh" "深色主题" "en" "The dark theme") }}</b><span>DARK / DARK+</span></figcaption>
+        <figcaption><b>{{ partial "termini/t.html" (dict "zh" "深色主题" "en" "The dark theme") }}</b><span>DARK</span></figcaption>
       </figure>
     </div>
   </section>
@@ -303,10 +302,10 @@
   <section class="tm-wrap tm-section" id="pricing">
     <div class="tm-section-head center reveal">
       <span class="tm-kicker">03 / {{ partial "termini/t.html" (dict "zh" "定价" "en" "Pricing") }}</span>
-      <h2>{{ partial "termini/t.html" (dict "zh" "基础功能永久免费，Pro 由你自己决定" "en" "The core is free forever — Pro is your call") }}</h2>
+      <h2>{{ partial "termini/t.html" (dict "zh" "基础功能永久免费，Pro订阅你来决定" "en" "The core is free forever — Pro is up to you") }}</h2>
       <p>{{ partial "termini/t.html" (dict
-        "zh" "不需要账号，不看广告，不绑定套餐。Pro 是应用内的可选订阅，由微软商店统一处理付款与续订。"
-        "en" "No account, no ads, no forced bundle. Pro is an optional in-app subscription — billing and renewals are handled by the Microsoft Store.") }}</p>
+        "zh" "无需账号，不看广告。Pro 是应用内的可选订阅，由微软商店统一处理付款与续订。"
+        "en" "No account, no ads. Pro is an optional in-app subscription — billing and renewals are handled by the Microsoft Store.") }}</p>
     </div>
 
     <div class="tm-pricing">
@@ -317,11 +316,12 @@
         </div>
         <p class="tm-plan-sub">{{ partial "termini/t.html" (dict "zh" "装上就能用，永久免费" "en" "Install and go — free for good") }}</p>
         <ul>
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "SSH（密码 / 私钥 / SSH agent）与本地终端" "en" "SSH (password, private key or agent) and local shells") }}</span></li>
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "最多 5 个连接，分组与颜色标记" "en" "Up to 5 connections, with groups and colours") }}</span></li>
+          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "SSH 连接最多 10 个（密码 / 私钥 / SSH agent）" "en" "Up to 10 SSH connections (password, private key or agent)") }}</span></li>
+          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "无限本地 Shell 会话" "en" "Unlimited local shell sessions") }}</span></li>
+          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "串口连接最多 5 个，支持 ZMODEM 传输" "en" "Up to 5 serial connections with ZMODEM transfer") }}</span></li>
+          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "SFTP 连接最多 5 个，完整上传下载与文件管理" "en" "Up to 5 SFTP connections with full transfer and file management") }}</span></li>
           <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "多标签会话、终端内搜索、模糊检索" "en" "Multi-tab sessions, in-terminal search, fuzzy palette") }}</span></li>
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "SFTP 单文件上传与下载" "en" "Single-file upload and download over SFTP") }}</span></li>
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "三套主题，字体与光标可自定义" "en" "Three themes, custom font and cursor") }}</span></li>
+          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "分组与颜色标记，主题、字体与光标可自定义" "en" "Groups, colour tags, themes, custom font and cursor") }}</span></li>
           <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "连接库一键导出 / 导入 JSON" "en" "One-click JSON export and import") }}</span></li>
         </ul>
         <a class="tm-btn tm-btn-ghost" href="{{ $store }}" target="_blank" rel="noopener">
@@ -336,11 +336,12 @@
         </div>
         <p class="tm-plan-sub">{{ partial "termini/t.html" (dict "zh" "在应用内通过微软商店购买，随时可取消" "en" "Bought inside the app via Microsoft Store — cancel any time") }}</p>
         <ul>
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "无限连接，想存多少台主机就存多少" "en" "Unlimited connections — keep every server you have") }}</span></li>
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "串口连接与 ZMODEM 传输" "en" "Serial ports with ZMODEM transfer") }}</span></li>
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "命令片段：保存、编辑并一键发送" "en" "Command snippets — save, label and run in one click") }}</span></li>
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "本地 / 远程端口转发与动态 SOCKS5" "en" "Local and remote forwarding, plus dynamic SOCKS5") }}</span></li>
-          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "SFTP 多文件上传下载与桌面拖入" "en" "Multi-file transfer and drag-and-drop from the desktop") }}</span></li>
+          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "包含免费版所有功能" "en" "Everything in Free, plus") }}</span></li>
+          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "无限连接" "en" "Unlimited connections") }}</span></li>
+          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "快捷命令，一次保存随处执行" "en" "Quick commands — save once, run anywhere") }}</span></li>
+          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "端口转发（本地 / 远程 / 动态 SOCKS5）" "en" "Port forwarding (local, remote and dynamic SOCKS5)") }}</span></li>
+          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "模糊检索直达，覆盖所有类型卡片" "en" "Fuzzy search that reaches every card type") }}</span></li>
+          <li>{{ $check | safeHTML }}<span>{{ partial "termini/t.html" (dict "zh" "Split View 分屏，支持 2 / 4 / 6 分屏与聚焦显示，窗格自动放大缩小" "en" "Split View — 2, 4 or 6 panes, focus mode, with panes that resize automatically") }}</span></li>
         </ul>
         <a class="tm-btn tm-btn-primary" href="{{ $store }}" target="_blank" rel="noopener">
           {{ partial "termini/t.html" (dict "zh" "在商店中查看" "en" "View on the Store") }}
